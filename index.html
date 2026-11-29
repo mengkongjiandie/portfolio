@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>梦空见蝶 / nanase_mio — 作品集</title>
+  <meta name="description" content="梦空见蝶与七濑澪（nanase_mio）的个人作品集：原创角色短片、轻日系图文企划、Girls Band Cry 视觉二创与 AI 翻唱。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Editorial Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="返回顶部">
+        <span class="brand-name">梦空见蝶</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-sub">nanase_mio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#mio-film">短片</a>
+        <a href="#works">作品</a>
+        <a href="#chapter-mio">七濑澪</a>
+        <a href="#chapter-gbc">GBC</a>
+        <a href="#chapter-audio">AI 翻唱</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换画册模式与暗房模式">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="themeLabel">暗房模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Hero Spread -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">视觉创作 / 角色企划 / AI 短片 · 可接线上实习</p>
+          <h1 class="hero-title">
+            角色、短片，与留白里的情绪。
+          </h1>
+          <p class="hero-lead">
+            这里整理了我近一年在「nanase_mio」和「梦空见蝶」两个抖音号上做的内容——包括原创角色《七濑澪》的 1080P 短片与日常图文、《Girls Band Cry》视觉二创，以及几首 AI 翻唱。
+          </p>
+
+          <div class="hero-cta">
+            <a href="#mio-film" class="btn btn-primary">看《七濑澪》短片 (01:43)</a>
+            <a href="#works" class="btn btn-ghost">浏览全部作品</a>
+          </div>
+
+          <!-- Editorial Colophon Metrics -->
+          <dl class="colophon-metrics" aria-label="双账号累计创作数据">
+            <div class="metric-item">
+              <dt>累计获赞</dt>
+              <dd>5.0万+</dd>
+            </div>
+            <div class="metric-item">
+              <dt>单篇最高赞</dt>
+              <dd>9,201</dd>
+            </div>
+            <div class="metric-item">
+              <dt>单篇最高播</dt>
+              <dd>5.6万</dd>
+            </div>
+            <div class="metric-item">
+              <dt>精选收录</dt>
+              <dd>17 件</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Memorable Centerpiece: Dual-Track Signature Diptych -->
+        <div class="hero-diptych" aria-label="双账号代表作预览">
+          <figure class="diptych-card diptych-primary" data-work-id="mio-01" tabindex="0" role="button" aria-label="查看七濑澪代表作：其实那首歌我已经循环很多次了">
+            <div class="diptych-frame">
+              <img src="./assets/images/mio_01_headphones.jpg" alt="七濑澪代表作：晚上戴耳机的时候，会感觉外面的声音变远一点" loading="eager" />
+            </div>
+            <figcaption class="diptych-caption">
+              <span class="caption-tag tag-mio">七濑澪 IP · 置顶爆款</span>
+              <span class="caption-title">「其实那首歌我已经循环很多次了」</span>
+              <span class="caption-stat">9,201 赞 · 1,174 收藏 · 1,123 转发</span>
+            </figcaption>
+          </figure>
+
+          <figure class="diptych-card diptych-secondary" data-work-id="gbc-01" tabindex="0" role="button" aria-label="查看梦空见蝶代表作：谁的大头照来了">
+            <div class="diptych-frame">
+              <img src="./assets/images/gbc_01_headshot.jpg" alt="梦空见蝶代表作：谁的大头照来了 #gbc" loading="eager" />
+            </div>
+            <figcaption class="diptych-caption">
+              <span class="caption-tag tag-nina">GBC 视觉 · 破圈代表</span>
+              <span class="caption-title">「谁的大头照来了 #gbc」</span>
+              <span class="caption-stat">6,561 赞 · 4.7万 播放 · 1,891 收藏</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Filter & Overview Strip -->
+    <section id="works" class="works-overview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">精选作品</h2>
+            <p class="section-desc">按题材分成了三个部分，挑出了完成度和反馈最好的 17 件。点击图片可以看大图和原帖。</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="按专题筛选作品">
+            <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部 (17)</button>
+            <button class="filter-btn" data-filter="mio" role="tab" aria-selected="false">七濑澪 (8)</button>
+            <button class="filter-btn" data-filter="gbc" role="tab" aria-selected="false">GBC 视觉 (6)</button>
+            <button class="filter-btn" data-filter="audio" role="tab" aria-selected="false">AI 翻唱 (3)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Nanase Mio IP Project -->
+    <section id="chapter-mio" class="chapter-section" data-chapter="mio">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-meta">
+            <span class="chapter-badge badge-mio">nanase_mio · 抖音号 53778724684</span>
+            <h3 class="chapter-title">原创角色：《七濑澪》</h3>
+            <p class="chapter-summary">
+              围绕自己设定的角色<strong>七濑澪</strong>做的一系列轻日系、低像素与微独白图文，以及一部 1080P 动态短片。核心想做的是让角色在不同时间、光线和情绪里保持同一个人，而不是彼此割裂的单张图。
+            </p>
+          </div>
+          <div class="chapter-keywords" aria-label="风格关键词">
+            <span>角色一致性</span>
+            <span>1080P 短片</span>
+            <span>轻日系低像素</span>
+            <span>情绪留白</span>
+          </div>
+        </div>
+
+        <!-- Featured Original Short Film Showcase -->
+        <article id="mio-film" class="film-showcase">
+          <div class="film-player-wrap">
+            <video
+              class="film-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="./assets/images/mio_video_poster.jpg"
+            >
+              <source src="./assets/videos/nanase_mio.mp4" type="video/mp4" />
+              你的浏览器暂不支持内置视频播放，请直接查看 assets/videos/nanase_mio.mp4。
+            </video>
+          </div>
+          <div class="film-meta">
+            <div class="film-meta-head">
+              <span class="pill pill-mio">原创角色短片</span>
+              <span class="film-specs">1080P · 01:43 · 中日双语字幕</span>
+            </div>
+            <h4 class="film-title">《七濑澪》角色短片</h4>
+            <blockquote class="film-quote">
+              “每天出门的时候，其实大概都知道这一天会怎么过去。”
+            </blockquote>
+            <p class="film-desc">
+              把静态图文里的七濑澪做成了完整的一分四十三秒动态短片。保留了红发叉形发卡和十字耳坠的特征，配了中日双语字幕和安静的节奏，是一次把平面角色推进到动态影像的尝试。
+            </p>
+          </div>
+        </article>
+
+        <!-- Featured Case Study Spread for Mio -->
+        <article class="case-spread" data-work-id="mio-01" tabindex="0" role="button" aria-label="展开查看七濑澪置顶作品">
+          <div class="case-media">
+            <img src="./assets/images/mio_01_headphones.jpg" alt="七濑澪置顶作品：晚上戴耳机的时候" loading="lazy" />
+          </div>
+          <div class="case-body">
+            <div class="case-top">
+              <span class="pill pill-mio">置顶作品 · 9,201 赞</span>
+              <time datetime="2026-05-10">2026.05.10</time>
+            </div>
+            <blockquote class="case-quote">
+              “……嗯。其实那首歌我已经循环很多次了。晚上戴耳机的时候，会感觉外面的声音变远一点。风吹过来的时候，头发总是会乱掉。但今天……不知道为什么，没有很想整理。”
+            </blockquote>
+            <div class="case-analysis">
+              <div>
+                <h4>画面处理</h4>
+                <p>压低了过度锐化，留了一点夜色颗粒和凌乱发丝，让整体更接近深夜随手拍的感觉。</p>
+              </div>
+              <div>
+                <h4>互动数据</h4>
+                <p>获赞 <strong>9,201</strong>、收藏 <strong>1,174</strong>、转发 <strong>1,123</strong>、评论 <strong>144</strong>。</p>
+              </div>
+            </div>
+            <div class="case-actions">
+              <span class="link-hint">点击查看大图与原帖</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Staggered Artbook Masonry Grid for Mio -->
+        <div id="grid-mio" class="artbook-masonry"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Girls Band Cry / Iseri Nina AIGC Visuals -->
+    <section id="chapter-gbc" class="chapter-section" data-chapter="gbc">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-meta">
+            <span class="chapter-badge badge-nina">梦空见蝶 · 抖音号 22053325892</span>
+            <h3 class="chapter-title">二次元视觉：《Girls Band Cry / 井芹仁菜》</h3>
+            <p class="chapter-summary">
+              围绕《哭泣少女乐队》做的 AI 二创与画风实验——包括大头照、刺猬系列，以及把《幸运星》古早画风迁移到 GBC 角色上的跨作尝试。账号累计获赞 <strong>3.3万</strong>，单篇最高 <strong>5.6万 播放</strong>、<strong>1,891 收藏</strong>。
+            </p>
+          </div>
+          <div class="chapter-keywords" aria-label="风格关键词">
+            <span>AI 二创</span>
+            <span>跨画风融合</span>
+            <span>角色神态</span>
+            <span>互动选题</span>
+          </div>
+        </div>
+
+        <div id="grid-gbc" class="artbook-masonry"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Cross-Modal AI Vocal Covers -->
+    <section id="chapter-audio" class="chapter-section" data-chapter="audio">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-meta">
+            <span class="chapter-badge badge-audio">梦空见蝶 · 置顶视频</span>
+            <h3 class="chapter-title">AI 翻唱</h3>
+            <p class="chapter-summary">
+              除了静态图和短片，也做过几支有刺无刺与井芹仁菜的 AI 翻唱视频，把喜欢的角色延伸到声音里。
+            </p>
+          </div>
+          <div class="chapter-keywords" aria-label="风格关键词">
+            <span>AI 翻唱</span>
+            <span>多角色合唱</span>
+            <span>音画剪辑</span>
+          </div>
+        </div>
+
+        <div id="grid-audio" class="audio-grid"></div>
+      </div>
+    </section>
+
+    <!-- Calm, Authentic About & Remote Internship Section -->
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <div class="about-main">
+          <h2 class="section-title">关于与制作习惯</h2>
+          <p class="about-text">
+            平时主要在做二次元与轻日系方向的 AI 视觉、原创角色企划和短片。比起单张炫技，我更在意画面里的统一感与情绪留白——比如让同一个角色在不同场景里保持辨识度，或者把一段很短的话配到刚好对味的光影里。
+          </p>
+          <p class="about-text">
+            两个账号都是从零自己选题、出图、调色、写文案并复盘数据跑起来的。现在想找一份<strong>线上实习</strong>，希望能在 AIGC 视觉、AI 短片或二次元内容团队里把这些经验用到更大的项目里。
+          </p>
+        </div>
+
+        <dl class="about-list">
+          <div class="about-row">
+            <dt>能做的事</dt>
+            <dd>AI 角色设定与一致性出图 / 1080P 角色短片制作 / 二次元风格迁移与二创 / 抖音图文选题与文案 / AI 声线翻唱</dd>
+          </div>
+          <div class="about-row">
+            <dt>意向方向</dt>
+            <dd>AIGC 视觉、AI 视频/短片、二次元内容与 IP 运营（线上远程实习）</dd>
+          </div>
+          <div class="about-row">
+            <dt>常用工具</dt>
+            <dd>Codex / Gemini / MiniMax H3</dd>
+          </div>
+          <div class="about-row">
+            <dt>协作方式</dt>
+            <dd>支持远程办公与灵活沟通，可以独立跟进从构思、生成到剪辑成片的完整环节</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Dual-Account Gateway & Contact Footer -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">账号与联系</h2>
+            <p class="section-desc">如果你觉得我的画面和节奏适合你的团队，欢迎加微信联系，或直接翻看两个抖音账号的完整主页。</p>
+          </div>
+          <div class="wechat-bar">
+            <span class="wechat-label">微信</span>
+            <code class="wechat-id">mkjd2384256502</code>
+            <button type="button" class="btn btn-primary copy-id-btn" data-copy="mkjd2384256502" data-copy-label="微信号">复制微信号</button>
+          </div>
+        </div>
+
+        <div class="accounts-grid">
+          <div class="account-card account-mio">
+            <div class="account-top">
+              <img class="account-avatar" src="./assets/images/avatar_mio.jpg" alt="nanase_mio 头像" />
+              <div>
+                <h3 class="account-name">nanase_mio</h3>
+                <p class="account-role">原创轻日系角色 IP · 七濑澪企划号</p>
+              </div>
+            </div>
+            <p class="account-bio">“去给这个世界留下爪痕吧！”</p>
+            <div class="account-stats">
+              <span><strong>1.7万</strong> 获赞</span>
+              <span><strong>638</strong> 粉丝</span>
+              <span><strong>26</strong> 作品</span>
+            </div>
+            <div class="account-actions">
+              <button type="button" class="btn btn-secondary copy-id-btn" data-copy="53778724684">复制抖音号：53778724684</button>
+              <a class="btn btn-ghost" href="https://www.douyin.com/user/MS4wLjABAAAAJr-glmNevLNDkvs64Iw1T1NjBkftxuPGCLvhcFvPxOlXBQY64220fFGVfllqr5XW?from_tab_name=main" target="_blank" rel="noopener noreferrer">打开抖音主页</a>
+            </div>
+          </div>
+
+          <div class="account-card account-nina">
+            <div class="account-top">
+              <img class="account-avatar" src="./assets/images/avatar_mk.webp" alt="梦空见蝶 头像" />
+              <div>
+                <h3 class="account-name">梦空见蝶</h3>
+                <p class="account-role">GBC 二次元视觉二创 & AI 翻唱主号</p>
+              </div>
+            </div>
+            <p class="account-bio">“在一成不变的世界里，今天我依旧要选择活着。我一定会找到属于我的 nina!”</p>
+            <div class="account-stats">
+              <span><strong>3.3万</strong> 获赞</span>
+              <span><strong>563</strong> 粉丝</span>
+              <span><strong>57</strong> 作品</span>
+            </div>
+            <div class="account-actions">
+              <button type="button" class="btn btn-secondary copy-id-btn" data-copy="22053325892">复制抖音号：22053325892</button>
+              <a class="btn btn-ghost" href="https://www.douyin.com/user/MS4wLjABAAAAmH72EtFUrmS8-J5lzQX9wTMlcau8B-rkEr9cn_-W_XsfQpO7GGr8L8XIXqamQEbI?from_tab_name=main" target="_blank" rel="noopener noreferrer">打开抖音主页</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>梦空见蝶 × 七濑澪（nanase_mio）个人作品集 · 数据采集自抖音公开主页</p>
+      <p>支持点击任意作品预览高清大图与方向键切换</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Editorial Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-panel">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="关闭预览">✕</button>
+
+      <div class="lightbox-stage">
+        <button id="lightboxPrev" class="lightbox-nav prev" type="button" aria-label="上一件作品">‹</button>
+        <img id="lightboxImg" src="" alt="" />
+        <button id="lightboxNext" class="lightbox-nav next" type="button" aria-label="下一件作品">›</button>
+      </div>
+
+      <aside class="lightbox-sidebar">
+        <div class="lightbox-meta-top">
+          <span id="lightboxBadge" class="pill"></span>
+          <span id="lightboxDate" class="lightbox-date"></span>
+        </div>
+        <h3 id="lightboxTitle" class="lightbox-title"></h3>
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+
+        <div id="lightboxStats" class="lightbox-stats"></div>
+        <div id="lightboxNote" class="lightbox-note"></div>
+        <div id="lightboxTags" class="lightbox-tags"></div>
+
+        <div class="lightbox-footer">
+          <a id="lightboxLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">在抖音查看原作品</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
