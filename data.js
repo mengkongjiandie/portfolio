@@ -20,6 +20,22 @@ window.PORTFOLIO_WORKS = [
     tags: ["#七濑澪", "#轻日系", "#轻亚少女", "#日常"]
   },
   {
+    id: "mio-09",
+    track: "mio",
+    pinned: false,
+    title: "那些没有天赋的人呢？",
+    caption: "那些没有天赋的人呢？ #七濑澪 #譬如我",
+    account: "nanase_mio",
+    douyinId: "53778724684",
+    date: "2026-11-30",
+    image: "./assets/images/mio_09_talent.jpg",
+    url: "https://www.douyin.com/note/7713612213777308763",
+    stats: { likes: "24", comments: "11", favorites: "4" },
+    badge: "七濑澪 · 最新",
+    note: "最新一期双图图文，偏情绪提问与自我对话，评论互动比例很高。",
+    tags: ["#七濑澪", "#譬如我", "#AI生成"]
+  },
+  {
     id: "mio-03",
     track: "mio",
     pinned: false,
@@ -119,6 +135,23 @@ window.PORTFOLIO_WORKS = [
   // ========================
   // Chapter 2: Girls Band Cry / 井芹仁菜 (22053325892)
   // ========================
+  {
+    id: "gbc-07",
+    track: "gbc",
+    pinned: false,
+    duration: "00:16",
+    title: "茉茉 #gbc #nina #mmk",
+    caption: "茉茉 #gbc #nina #mmk #茉茉 #茉莉",
+    account: "梦空见蝶",
+    douyinId: "22053325892",
+    date: "2026-11-30",
+    image: "./assets/images/gbc_07_momo.jpg",
+    url: "https://www.douyin.com/video/7713785238434385834",
+    stats: { likes: "158", plays: "902", favorites: "21", shares: "23", comments: "9" },
+    badge: "GBC · 最新视频 (00:16)",
+    note: "最新发布的 16 秒短视频，上线不久即获 158 赞与 902 播放，点赞率超过 17%。",
+    tags: ["#gbc", "#nina", "#mmk", "#茉茉"]
+  },
   {
     id: "gbc-01",
     track: "gbc",
@@ -223,17 +256,17 @@ window.PORTFOLIO_WORKS = [
     id: "audio-03",
     track: "audio",
     pinned: false,
-    duration: "最新",
+    duration: "00:14",
     title: "我的短发女孩（井芹仁菜 AI 翻唱）",
     caption: "我的短发女孩 #nina #井芹仁菜 #gbc #短发女孩",
     account: "梦空见蝶",
     douyinId: "22053325892",
-    date: "2026-11",
+    date: "2026-11-26",
     image: "./assets/images/audio_03_shorthair.jpg",
     url: "https://www.douyin.com/video/7712478396454043002",
-    stats: { plays: "210" },
-    badge: "AI 翻唱 · 最新",
-    note: "最新一期井芹仁菜 AI 翻唱视频。",
+    stats: { likes: "30", plays: "213", comments: "8", favorites: "5" },
+    badge: "AI 翻唱 · 00:14",
+    note: "井芹仁菜 AI 翻唱短视频，30 赞 / 213 播放。",
     tags: ["#nina", "#井芹仁菜", "#gbc", "#短发女孩"]
   },
   {
