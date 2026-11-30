@@ -136,23 +136,6 @@ window.PORTFOLIO_WORKS = [
   // Chapter 2: Girls Band Cry / 井芹仁菜 (22053325892)
   // ========================
   {
-    id: "gbc-07",
-    track: "gbc",
-    pinned: false,
-    duration: "00:16",
-    title: "茉茉 #gbc #nina #mmk",
-    caption: "茉茉 #gbc #nina #mmk #茉茉 #茉莉",
-    account: "梦空见蝶",
-    douyinId: "22053325892",
-    date: "2026-11-30",
-    image: "./assets/images/gbc_07_momo.jpg",
-    url: "https://www.douyin.com/video/7713785238434385834",
-    stats: { likes: "158", plays: "902", favorites: "21", shares: "23", comments: "9" },
-    badge: "GBC · 最新视频 (00:16)",
-    note: "最新发布的 16 秒短视频，上线不久即获 158 赞与 902 播放，点赞率超过 17%。",
-    tags: ["#gbc", "#nina", "#mmk", "#茉茉"]
-  },
-  {
     id: "gbc-01",
     track: "gbc",
     pinned: false,
@@ -252,6 +235,23 @@ window.PORTFOLIO_WORKS = [
   // ========================
   // Chapter 3: Cross-Modal AI Vocal Covers (22053325892)
   // ========================
+  {
+    id: "audio-04",
+    track: "audio",
+    pinned: false,
+    duration: "00:16",
+    title: "茉茉（AI 翻唱）",
+    caption: "茉茉 #gbc #nina #mmk #茉茉 #茉莉",
+    account: "梦空见蝶",
+    douyinId: "22053325892",
+    date: "2026-11-30",
+    image: "./assets/images/gbc_07_momo.jpg",
+    url: "https://www.douyin.com/video/7713785238434385834",
+    stats: { likes: "158", plays: "902", favorites: "21", shares: "23", comments: "9" },
+    badge: "AI 翻唱 · 最新 (00:16)",
+    note: "最新发布的 16 秒 AI 翻唱视频，158 赞 / 902 播放，点赞率超过 17%。",
+    tags: ["#gbc", "#nina", "#mmk", "#茉茉", "#ai翻唱"]
+  },
   {
     id: "audio-03",
     track: "audio",
