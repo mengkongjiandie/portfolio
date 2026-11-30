@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祁子业-AIGC影像与内容实习-每周5天</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #141820;
+      --ink-secondary: #384152;
+      --ink-muted: #5c6677;
+      --accent: #244b66;
+      --line: #dcdfe6;
+      --line-strong: #1f2937;
+      --paper: #ffffff;
+      --screen-bg: #eef1f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--screen-bg);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    .toolbar-left {
+      color: var(--ink-muted);
+    }
+
+    .toolbar-left strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .tool-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .tool-btn.primary:hover {
+      opacity: 0.9;
+    }
+
+    /* A4 Sheet */
+    .sheet-wrap {
+      padding: 28px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--paper);
+      padding: 13.5mm 15.5mm 12.5mm;
+      box-shadow: 0 12px 36px rgba(20, 24, 32, 0.1);
+      color: var(--ink);
+      font-size: 9.7pt;
+      line-height: 1.56;
+    }
+
+    /* Header */
+    .resume-header {
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--line-strong);
+      margin-bottom: 13px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+    }
+
+    .target-role {
+      margin: 0;
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 9pt;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
+    }
+
+    .contact-row a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    .sep {
+      color: #b6becb;
+      user-select: none;
+    }
+
+    .availability-row {
+      font-size: 9pt;
+      color: var(--ink-muted);
+    }
+
+    .availability-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 13px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .edu-main {
+      font-size: 9.8pt;
+      color: var(--ink);
+    }
+
+    .edu-main strong {
+      font-weight: 600;
+    }
+
+    .date {
+      font-size: 9pt;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Project Items */
+    .item {
+      margin-bottom: 11px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-tag {
+      font-weight: 500;
+      font-size: 9pt;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .bullets li {
+      margin-bottom: 3.5px;
+      color: var(--ink-secondary);
+      text-align: justify;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Skills */
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills-list li {
+      margin-bottom: 4px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .skills-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Print Styles — Exact 1-Page A4 PDF */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff;
+        width: 210mm;
+        height: 297mm;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet-wrap {
+        padding: 0;
+        display: block;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        overflow: hidden;
+      }
+
+      a {
+        color: var(--accent) !important;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .page {
+        width: 100%;
+        min-height: auto;
+        padding: 20px 18px;
+      }
+
+      .header-top,
+      .edu-row,
+      .item-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <strong>一页 A4 简历预览</strong> · 建议导出 PDF 时取消勾选「页眉和页脚」，保留「背景图形」
+    </div>
+    <div class="toolbar-actions">
+      <a class="tool-btn" href="./index.html">返回作品集</a>
+      <button class="tool-btn primary" type="button" onclick="window.print()">导出 / 打印一页 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <main class="page">
+      <!-- Header -->
+      <header class="resume-header">
+        <div class="header-top">
+          <h1 class="name">祁子业</h1>
+          <p class="target-role">求职意向：AIGC 影像制作与内容创作实习</p>
+        </div>
+
+        <div class="contact-row">
+          <span>微信：mkjd2384256502</span>
+          <span class="sep">|</span>
+          <span>邮箱：<a href="mailto:2384256502@qq.com">2384256502@qq.com</a></span>
+          <span class="sep">|</span>
+          <span>作品集：<a href="https://mengkongjiandie.github.io/portfolio/" target="_blank" rel="noopener noreferrer">mengkongjiandie.github.io/portfolio/</a></span>
+        </div>
+
+        <div class="availability-row">
+          <strong>远程线上实习</strong> · <strong>2026 年 12 月 1 日起可到岗</strong> · <strong>每周出勤 5 天</strong>
+        </div>
+      </header>
+
+      <!-- Education -->
+      <section class="section">
+        <h2 class="section-title">教育背景</h2>
+        <div class="edu-row">
+          <div class="edu-main">
+            <strong>大连东软信息学院</strong> · 数字媒体技术 · 本科在读
+          </div>
+          <span class="date">2026.09 – 2030.06（预计）</span>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section">
+        <h2 class="section-title">项目与创作经历</h2>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">
+              《七濑澪》｜原创 AIGC 动画短片
+              <span class="item-tag">独立制作 · 1080P · 1 分 43 秒</span>
+            </h3>
+            <span class="date">2026</span>
+          </div>
+          <ul class="bullets">
+            <li>
+              <strong>全流程落地</strong>：独立完成原创角色设定、分镜设计、关键帧绘制、AI 图生视频生成、中日双语字幕及成片剪辑，将静态角色推进为完整叙事短片（已上线至个人作品集可直接播放）。
+            </li>
+            <li>
+              <strong>镜头连续性控制</strong>：针对 AI 视频常见的动作跳变与手部失真问题，采用首尾帧约束与逐镜核查；以海边放包镜头为例，对照起始帧与落地帧反复修正手部握法与书包落点，确保前后镜头动作衔接自然。
+            </li>
+          </ul>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">
+              nanase_mio｜原创角色 IP 图文运营
+              <span class="item-tag">抖音号 53778724684 · 独立运营</span>
+            </h3>
+            <span class="date">2026.05 – 至今</span>
+          </div>
+          <ul class="bullets">
+            <li>
+              <strong>角色一致性与系列化输出</strong>：围绕原创角色「七濑澪」固定红发叉形发卡、冷调低像素与情绪留白风格，持续制作通勤、旧书店、雪夜等场景图文（共 26 篇），独立负责选题、出图、文案、发布与数据复盘。
+            </li>
+            <li>
+              <strong>核心数据</strong>：单账号累计获赞 <strong>1.7 万</strong>；置顶代表作《其实那首歌我已经循环很多次了》累计播放 <strong>10.4 万+</strong>，获赞 <strong>9,201</strong>、收藏 <strong>1,174</strong>、转发 <strong>1,123</strong>，具备高收藏与壁纸级留存表现。
+            </li>
+          </ul>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">
+              梦空见蝶｜二次元多模态内容创作
+              <span class="item-tag">抖音号 22053325892 · 独立运营</span>
+            </h3>
+            <span class="date">2025.02 – 至今</span>
+          </div>
+          <ul class="bullets">
+            <li>
+              <strong>多模态选题与画风融合</strong>：围绕《Girls Band Cry》持续产出角色图文（57 篇）、跨作品画风迁移（《幸运星》× GBC）、动画剪辑与角色 AI 翻唱视频，兼顾视觉审美、二次元网感与音频内容延展。
+            </li>
+            <li>
+              <strong>核心数据</strong>：单账号累计获赞 <strong>3.3 万</strong>（双账号累计获赞 <strong>5.0 万+</strong>，截至 2026.11）；单篇图文《谁的大头照来了》获赞 <strong>6,561</strong>、播放 <strong>4.7 万</strong>、收藏 <strong>1,891</strong>，《你是 nina 控吗？》播放 <strong>5.6 万</strong>。
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Course Project -->
+      <section class="section">
+        <h2 class="section-title">课程项目</h2>
+        <article class="item">
+          <div class="item-head">
+            <h3 class="item-title">
+              人脸张嘴与闭嘴二分类实验
+              <span class="item-tag">小组协作</span>
+            </h3>
+            <span class="date">2026</span>
+          </div>
+          <ul class="bullets">
+            <li>
+              <strong>素材流转与数据核验</strong>：协调小组实验样本的交接管理，跟进补拍素材后的模型重算流程，核对实验报告与汇报数据的一致性，并参与最终演示录制安排。
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-title">技能与工具</h2>
+        <ul class="skills-list">
+          <li>
+            <strong>AIGC 视觉与视频</strong>：ComfyUI、MiniMax H3、AI 生图与图生视频、角色一致性控制、分镜与首尾帧关键帧设计、镜头连续性检查
+          </li>
+          <li>
+            <strong>后期与效率工具</strong>：Photoshop、视频剪辑与双语字幕包装、Gemini、Codex
+          </li>
+          <li>
+            <strong>内容与平台运营</strong>：抖音二次元 / 轻日系选题策划、互动文案撰写、基础数据复盘
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
