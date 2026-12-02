@@ -324,38 +324,6 @@ window.PORTFOLIO_WORKS = [
     tags: ["#GBC", "#哭泣少女乐队", "#AMV", "#桃香视角"]
   },
   {
-    id: "amv-02",
-    track: "amv",
-    pinned: false,
-    duration: "00:31",
-    title: "K-ON!!（相遇天使 · 轻音少女剪辑）",
-    caption: "「即使我们日后分离，也要仰望同一片星空，齐唱属于我们自己的歌曲」\nBGM：《天使にふれたよ! (相遇天使)》",
-    account: "B站 · 梦空见蝶",
-    date: "2025-02-16",
-    image: "./assets/images/bili_02_kon1.webp",
-    url: "https://www.bilibili.com/video/BV1WzAMeFEpx",
-    stats: { plays: "1,258", likes: "641", favorites: "69", comments: "43" },
-    badge: "B 站剪辑 · 51% 点赞率",
-    note: "B 站播放与互动最高的一支轻音少女短剪辑，1,258 播放收获 641 赞与 69 收藏，点赞率超过 50%。",
-    tags: ["#轻音少女", "#K-ON", "#京阿尼", "#AMV"]
-  },
-  {
-    id: "amv-03",
-    track: "amv",
-    pinned: false,
-    duration: "04:33",
-    title: "K-ON!!（4分33秒 完整长篇 AMV）",
-    caption: "《轻音少女》4 分 33 秒完整版长篇情感剪辑。",
-    account: "B站 · 梦空见蝶",
-    date: "2025-03-05",
-    image: "./assets/images/bili_03_kon2.jpg",
-    url: "https://www.bilibili.com/video/BV1dk9HYwEpZ",
-    stats: { plays: "993", likes: "358", favorites: "66" },
-    badge: "B 站剪辑 · 长篇 AMV (04:33)",
-    note: "4 分 33 秒完整曲目长剪辑，993 播放获 358 赞、66 收藏与 5 投币，节奏推进克制连贯。",
-    tags: ["#轻音少女", "#K-ON", "#完整版AMV"]
-  },
-  {
     id: "amv-04",
     track: "amv",
     pinned: false,
