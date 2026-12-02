@@ -2,9 +2,10 @@
   const works = window.PORTFOLIO_WORKS || [];
   let currentIndex = 0;
 
-  // Render Chapter 1 Masonry (excluding mio-01 which is shown in the featured Case Study Spread)
+  // Render Chapters
   const mioGrid = document.getElementById("grid-mio");
   const gbcGrid = document.getElementById("grid-gbc");
+  const amvGrid = document.getElementById("grid-amv");
   const audioGrid = document.getElementById("grid-audio");
 
   function createWorkCard(work) {
@@ -71,11 +72,39 @@
     return card;
   }
 
+  function createAmvCard(work) {
+    const card = document.createElement("article");
+    card.className = "amv-card";
+    card.dataset.workId = work.id;
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `查看 B 站剪辑作品：${work.title}`);
+
+    card.innerHTML = `
+      <div class="amv-media">
+        <img src="${work.image}" alt="${work.title}" loading="lazy" />
+        ${work.pinned ? `<span class="work-flag">自评最佳</span>` : ""}
+        <span class="audio-duration">${work.duration || "AMV"}</span>
+      </div>
+      <div class="work-info">
+        <h4 class="work-title">${work.title}</h4>
+        <p class="work-excerpt">${work.note}</p>
+        <div class="work-metrics">
+          <span><strong>${work.stats.likes}</strong> 赞 · ${work.stats.plays} 播放</span>
+          <span>${work.stats.favorites ? `${work.stats.favorites} 收藏` : work.date}</span>
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
   works.forEach((work) => {
     if (work.track === "mio" && !work.featured) {
       mioGrid.appendChild(createWorkCard(work));
     } else if (work.track === "gbc") {
       gbcGrid.appendChild(createWorkCard(work));
+    } else if (work.track === "amv" && amvGrid) {
+      amvGrid.appendChild(createAmvCard(work));
     } else if (work.track === "audio") {
       audioGrid.appendChild(createAudioCard(work));
     }
@@ -121,7 +150,13 @@
 
     lbBadge.textContent = w.badge;
     lbBadge.className = `pill ${
-      w.track === "mio" ? "pill-mio" : w.track === "gbc" ? "pill-nina" : "pill-audio"
+      w.track === "mio"
+        ? "pill-mio"
+        : w.track === "gbc"
+          ? "pill-nina"
+          : w.track === "amv"
+            ? "pill-amv"
+            : "pill-audio"
     }`;
     lbDate.textContent = `${w.account} · ${w.date}`;
     lbTitle.textContent = w.title;
@@ -136,9 +171,10 @@
     if (w.duration) statEntries.push(`时长 ${w.duration}`);
 
     lbStats.innerHTML = statEntries.map((s) => `<span>${s}</span>`).join("");
-    lbNote.textContent = `选品复盘：${w.note}`;
+    lbNote.textContent = `作品备注：${w.note}`;
     lbTags.innerHTML = (w.tags || []).map((t) => `<span>${t}</span>`).join("");
     lbLink.href = w.url;
+    lbLink.textContent = w.url.includes("bilibili.com") ? "在 B 站观看原视频" : "在抖音查看原作品";
   }
 
   function openLightboxById(id) {
