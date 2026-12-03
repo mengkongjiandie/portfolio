@@ -1,274 +1,465 @@
 (() => {
-  const works = window.PORTFOLIO_WORKS || [];
-  let currentIndex = 0;
+  const allWorks = (window.PORTFOLIO_WORKS || []).map((w, idx) => ({
+    ...w,
+    code: `ARC-${String(idx + 1).padStart(2, "0")}`,
+    trackLabel:
+      w.track === "mio"
+        ? "七濑澪"
+        : w.track === "gbc"
+          ? "GBC 视觉"
+          : w.track === "amv"
+            ? "B 站剪辑"
+            : "AI 翻唱"
+  }));
 
-  // Render Chapters
-  const mioGrid = document.getElementById("grid-mio");
-  const gbcGrid = document.getElementById("grid-gbc");
-  const amvGrid = document.getElementById("grid-amv");
-  const audioGrid = document.getElementById("grid-audio");
+  let activeFilter = "all";
+  let activeView = "corridor";
+  let filtered = [...allWorks];
+  let activeIdx = 0;
 
-  function createWorkCard(work) {
-    const card = document.createElement("article");
-    card.className = "work-card";
-    card.dataset.workId = work.id;
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `查看作品：${work.title}`);
+  const corridorTrack = document.getElementById("corridorTrack");
+  const wheelTrack = document.getElementById("wheelTrack");
+  const indexList = document.getElementById("indexList");
+  const gridList = document.getElementById("gridList");
 
-    const flagText = work.pinned
-      ? "置顶"
-      : work.stats.plays
-        ? `${work.stats.plays} 播放`
-        : "";
+  const corridorCode = document.getElementById("corridorCode");
+  const corridorTitle = document.getElementById("corridorTitle");
+  const corridorSub = document.getElementById("corridorSub");
+  const corridorCounter = document.getElementById("corridorCounter");
 
-    const primaryStat = work.stats.likes ? `<strong>${work.stats.likes}</strong> 赞` : "";
-    const secondaryStat = work.stats.favorites
-      ? `<span>${work.stats.favorites} 收藏</span>`
-      : work.stats.plays
-        ? `<span>${work.stats.plays} 播放</span>`
-        : `<span>${work.date}</span>`;
+  const wheelCode = document.getElementById("wheelCode");
+  const wheelTitle = document.getElementById("wheelTitle");
+  const wheelSub = document.getElementById("wheelSub");
+  const wheelCounter = document.getElementById("wheelCounter");
 
-    card.innerHTML = `
-      <div class="work-media">
-        <img src="${work.image}" alt="${work.title}" loading="lazy" />
-        ${flagText ? `<span class="work-flag">${flagText}</span>` : ""}
-      </div>
-      <div class="work-info">
-        <h4 class="work-title">${work.title}</h4>
-        <p class="work-excerpt">${work.note}</p>
-        <div class="work-metrics">
-          <span>${primaryStat}</span>
-          ${secondaryStat}
-        </div>
-      </div>
-    `;
-    return card;
+  const previewImg = document.getElementById("indexPreviewImg");
+  const previewBadge = document.getElementById("indexPreviewBadge");
+  const previewCode = document.getElementById("indexPreviewCode");
+  const previewTitle = document.getElementById("indexPreviewTitle");
+  const previewNote = document.getElementById("indexPreviewNote");
+
+  function primaryMetric(w) {
+    if (w.video) return `1080P · ${w.duration}`;
+    if (w.stats.likes && w.stats.plays) return `${w.stats.likes} 赞 · ${w.stats.plays} 播`;
+    if (w.stats.likes) return `${w.stats.likes} 赞`;
+    if (w.stats.plays) return `${w.stats.plays} 播放`;
+    return w.date;
   }
 
-  function createAudioCard(work) {
-    const card = document.createElement("article");
-    card.className = "audio-card";
-    card.dataset.workId = work.id;
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `查看 AI 翻唱作品：${work.title}`);
+  function rebuildStage() {
+    filtered = activeFilter === "all" ? [...allWorks] : allWorks.filter((w) => w.track === activeFilter);
+    activeIdx = 0;
 
-    card.innerHTML = `
-      <div class="audio-cover">
-        <img src="${work.image}" alt="${work.title}" loading="lazy" />
-        <span class="audio-duration">${work.duration || "VIDEO"}</span>
-      </div>
-      <div class="audio-body">
-        <span class="pill pill-audio">${work.badge}</span>
-        <h4>${work.title}</h4>
-        <p>${work.note}</p>
-        <div class="work-metrics">
-          <span>${work.stats.likes ? `<strong>${work.stats.likes}</strong> 赞 · ` : ""}${work.stats.plays} 播放</span>
-          <span>查看原视频</span>
+    // 1. Build 3D Corridor cards
+    corridorTrack.innerHTML = "";
+    filtered.forEach((w, i) => {
+      const el = document.createElement("article");
+      el.className = "spatial-card";
+      el.dataset.idx = String(i);
+      el.innerHTML = `
+        <img src="${w.image}" alt="${w.title}" loading="${i < 5 ? "eager" : "lazy"}" />
+        <span class="spatial-card-tag">${w.code}</span>
+        ${w.duration ? `<span class="spatial-card-dur">${w.duration}</span>` : ""}
+      `;
+      el.addEventListener("click", () => {
+        if (i === activeIdx) {
+          openDetail(i);
+        } else {
+          setActiveIndex(i);
+        }
+      });
+      corridorTrack.appendChild(el);
+    });
+
+    // 2. Build Turntable Wheel cards
+    wheelTrack.innerHTML = "";
+    filtered.forEach((w, i) => {
+      const el = document.createElement("article");
+      el.className = "wheel-card";
+      el.dataset.idx = String(i);
+      el.innerHTML = `
+        <img src="${w.image}" alt="${w.title}" loading="${i < 5 ? "eager" : "lazy"}" />
+        <span class="spatial-card-tag">${w.code}</span>
+        ${w.duration ? `<span class="spatial-card-dur">${w.duration}</span>` : ""}
+      `;
+      el.addEventListener("click", () => {
+        if (i === activeIdx) {
+          openDetail(i);
+        } else {
+          setActiveIndex(i);
+        }
+      });
+      wheelTrack.appendChild(el);
+    });
+
+    // 3. Build Archive Index rows
+    indexList.innerHTML = "";
+    filtered.forEach((w, i) => {
+      const row = document.createElement("div");
+      row.className = "index-row";
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.innerHTML = `
+        <span class="index-code">${w.code}</span>
+        <span class="index-name">${w.title}</span>
+        <span class="index-type">${w.trackLabel}</span>
+        <span class="index-stat">${primaryMetric(w)}</span>
+        <span class="index-date">${w.date}</span>
+      `;
+      row.addEventListener("mouseenter", () => updateIndexPreview(i));
+      row.addEventListener("focus", () => updateIndexPreview(i));
+      row.addEventListener("click", () => openDetail(i));
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDetail(i);
+        }
+      });
+      indexList.appendChild(row);
+    });
+
+    // 4. Build Grid cards
+    gridList.innerHTML = "";
+    filtered.forEach((w, i) => {
+      const card = document.createElement("article");
+      card.className = "grid-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.innerHTML = `
+        <div class="grid-media">
+          <img src="${w.image}" alt="${w.title}" loading="lazy" />
+          ${w.duration ? `<span class="spatial-card-dur">${w.duration}</span>` : ""}
         </div>
-      </div>
-    `;
-    return card;
+        <div class="grid-body">
+          <div class="grid-top">
+            <span class="code">${w.code}</span>
+            <span>${w.trackLabel}</span>
+          </div>
+          <h3 class="grid-title">${w.title}</h3>
+          <div class="grid-stat">${primaryMetric(w)}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => openDetail(i));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDetail(i);
+        }
+      });
+      gridList.appendChild(card);
+    });
+
+    layoutSpatial();
+    updateIndexPreview(0);
   }
 
-  function createAmvCard(work) {
-    const card = document.createElement("article");
-    card.className = "amv-card";
-    card.dataset.workId = work.id;
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `查看 B 站剪辑作品：${work.title}`);
-
-    card.innerHTML = `
-      <div class="amv-media">
-        <img src="${work.image}" alt="${work.title}" loading="lazy" />
-        ${work.pinned ? `<span class="work-flag">自评最佳</span>` : ""}
-        <span class="audio-duration">${work.duration || "AMV"}</span>
-      </div>
-      <div class="work-info">
-        <h4 class="work-title">${work.title}</h4>
-        <p class="work-excerpt">${work.note}</p>
-        <div class="work-metrics">
-          <span><strong>${work.stats.likes}</strong> 赞 · ${work.stats.plays} 播放</span>
-          <span>${work.stats.favorites ? `${work.stats.favorites} 收藏` : work.date}</span>
-        </div>
-      </div>
-    `;
-    return card;
+  function setActiveIndex(nextIdx) {
+    if (!filtered.length) return;
+    activeIdx = (nextIdx + filtered.length) % filtered.length;
+    layoutSpatial();
   }
 
-  works.forEach((work) => {
-    if (work.track === "mio" && !work.featured) {
-      mioGrid.appendChild(createWorkCard(work));
-    } else if (work.track === "gbc") {
-      gbcGrid.appendChild(createWorkCard(work));
-    } else if (work.track === "amv" && amvGrid) {
-      amvGrid.appendChild(createAmvCard(work));
-    } else if (work.track === "audio") {
-      audioGrid.appendChild(createAudioCard(work));
-    }
+  function layoutSpatial() {
+    if (!filtered.length) return;
+    const isMobile = window.innerWidth <= 768;
+
+    // 3D Corridor layout (Round 1 CSS transforms)
+    const cCards = corridorTrack.querySelectorAll(".spatial-card");
+    cCards.forEach((card, i) => {
+      const offset = i - activeIdx;
+      const abs = Math.abs(offset);
+      if (abs > 4) {
+        card.style.opacity = "0";
+        card.style.pointerEvents = "none";
+        card.style.transform = `translate3d(${offset * 200}px, 0, -500px)`;
+        return;
+      }
+      const x = offset * (isMobile ? 210 : 300);
+      const z = -abs * (isMobile ? 110 : 150);
+      const rotY = Math.max(-36, Math.min(36, -offset * 16));
+      const scale = offset === 0 ? 1.06 : Math.max(0.76, 1 - abs * 0.09);
+      card.style.opacity = offset === 0 ? "1" : String(Math.max(0.28, 1 - abs * 0.24));
+      card.style.zIndex = String(20 - abs);
+      card.style.pointerEvents = "auto";
+      card.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${rotY}deg) scale(${scale})`;
+    });
+
+    // Turntable Wheel layout (Round 1 CSS transforms)
+    const wCards = wheelTrack.querySelectorAll(".wheel-card");
+    const radius = isMobile ? 420 : 680;
+    const stepDeg = isMobile ? 24 : 20;
+    wCards.forEach((card, i) => {
+      const offset = i - activeIdx;
+      const abs = Math.abs(offset);
+      if (abs > 4) {
+        card.style.opacity = "0";
+        card.style.pointerEvents = "none";
+        return;
+      }
+      const angleDeg = offset * stepDeg;
+      const rad = (angleDeg * Math.PI) / 180;
+      const x = Math.sin(rad) * radius;
+      const y = (1 - Math.cos(rad)) * radius * 0.85;
+      const scale = offset === 0 ? 1.12 : Math.max(0.76, 1 - abs * 0.1);
+      card.style.opacity = offset === 0 ? "1" : String(Math.max(0.25, 1 - abs * 0.23));
+      card.style.zIndex = String(20 - abs);
+      card.style.pointerEvents = "auto";
+      card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angleDeg * 0.85}deg) scale(${scale})`;
+    });
+
+    const cur = filtered[activeIdx];
+    const counterText = `${String(activeIdx + 1).padStart(2, "0")} / ${String(filtered.length).padStart(2, "0")}`;
+    const subText = `${cur.trackLabel} · ${primaryMetric(cur)} · ${cur.date}`;
+
+    corridorCode.textContent = cur.code;
+    corridorTitle.textContent = cur.title;
+    corridorSub.textContent = subText;
+    corridorCounter.textContent = counterText;
+
+    wheelCode.textContent = cur.code;
+    wheelTitle.textContent = cur.title;
+    wheelSub.textContent = subText;
+    wheelCounter.textContent = counterText;
+  }
+
+  function updateIndexPreview(idx) {
+    const w = filtered[idx];
+    if (!w) return;
+    indexList.querySelectorAll(".index-row").forEach((r, i) => {
+      r.classList.toggle("is-focused", i === idx);
+    });
+    previewImg.src = w.image;
+    previewImg.alt = w.title;
+    previewBadge.textContent = w.badge;
+    previewCode.textContent = w.code;
+    previewTitle.textContent = w.title;
+    previewNote.textContent = w.note;
+  }
+
+  // View Switcher
+  const viewBtns = document.querySelectorAll(".view-btn");
+  const viewPanels = document.querySelectorAll(".view-panel");
+  const stageHint = document.getElementById("stageHint");
+  const hintMap = {
+    corridor: "滚轮 / 拖拽 / 方向键切换 · 点击焦点卡片查看详情",
+    wheel: "滚轮 / 拖拽 / 方向键旋转转盘 · 点击焦点查看详情",
+    index: "悬停目录行实时预览封面 · 点击进入作品详情",
+    grid: "点击任意卡片查看高清原图或播放短片"
+  };
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeView = btn.dataset.view;
+      viewBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      viewPanels.forEach((p) => {
+        p.classList.toggle("is-active", p.id === `view-${activeView}`);
+      });
+      stageHint.textContent = hintMap[activeView] || "";
+      layoutSpatial();
+    });
   });
 
-  // Filter Tabs
+  // Category Filters
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const chapters = document.querySelectorAll(".chapter-section");
-
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.dataset.filter;
+      activeFilter = btn.dataset.filter;
       filterBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", String(active));
       });
-
-      chapters.forEach((sec) => {
-        const show = target === "all" || sec.dataset.chapter === target;
-        sec.classList.toggle("is-hidden", !show);
-      });
+      rebuildStage();
     });
   });
 
-  // Lightbox
-  const lightbox = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lightboxImg");
-  const lbBadge = document.getElementById("lightboxBadge");
-  const lbDate = document.getElementById("lightboxDate");
-  const lbTitle = document.getElementById("lightboxTitle");
-  const lbCaption = document.getElementById("lightboxCaption");
-  const lbStats = document.getElementById("lightboxStats");
-  const lbNote = document.getElementById("lightboxNote");
-  const lbTags = document.getElementById("lightboxTags");
-  const lbLink = document.getElementById("lightboxLink");
+  // Prev / Next / Open buttons
+  document.getElementById("corridorPrev").addEventListener("click", () => setActiveIndex(activeIdx - 1));
+  document.getElementById("corridorNext").addEventListener("click", () => setActiveIndex(activeIdx + 1));
+  document.getElementById("corridorOpen").addEventListener("click", () => openDetail(activeIdx));
+  document.getElementById("wheelPrev").addEventListener("click", () => setActiveIndex(activeIdx - 1));
+  document.getElementById("wheelNext").addEventListener("click", () => setActiveIndex(activeIdx + 1));
+  document.getElementById("wheelOpen").addEventListener("click", () => openDetail(activeIdx));
 
-  function renderLightbox(index) {
-    currentIndex = (index + works.length) % works.length;
-    const w = works[currentIndex];
-    lbImg.src = w.image;
-    lbImg.alt = w.title;
+  // Wheel & Drag interactions on Spatial Viewports
+  let wheelLock = false;
+  function attachSpatialGestures(el) {
+    el.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaY) < 8 && Math.abs(e.deltaX) < 8) return;
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        setActiveIndex(activeIdx + (delta > 0 ? 1 : -1));
+        setTimeout(() => {
+          wheelLock = false;
+        }, 180);
+      },
+      { passive: false }
+    );
 
-    lbBadge.textContent = w.badge;
-    lbBadge.className = `pill ${
-      w.track === "mio"
-        ? "pill-mio"
-        : w.track === "gbc"
-          ? "pill-nina"
-          : w.track === "amv"
-            ? "pill-amv"
-            : "pill-audio"
-    }`;
-    lbDate.textContent = `${w.account} · ${w.date}`;
-    lbTitle.textContent = w.title;
-    lbCaption.textContent = w.caption;
+    let startX = null;
+    el.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+    });
+    el.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 42) {
+        setActiveIndex(activeIdx + (dx < 0 ? 1 : -1));
+      }
+    });
+  }
+
+  attachSpatialGestures(document.getElementById("corridorViewport"));
+  attachSpatialGestures(document.getElementById("wheelViewport"));
+
+  // Detail Modal
+  const detailModal = document.getElementById("detailModal");
+  const detailCode = document.getElementById("detailCode");
+  const detailImg = document.getElementById("detailImg");
+  const detailVideo = document.getElementById("detailVideo");
+  const detailBadge = document.getElementById("detailBadge");
+  const detailDate = document.getElementById("detailDate");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailCaption = document.getElementById("detailCaption");
+  const detailStats = document.getElementById("detailStats");
+  const detailNote = document.getElementById("detailNote");
+  const detailTags = document.getElementById("detailTags");
+  const detailLink = document.getElementById("detailLink");
+
+  let detailIdx = 0;
+
+  function renderDetail(idx) {
+    detailIdx = (idx + filtered.length) % filtered.length;
+    const w = filtered[detailIdx];
+    detailCode.textContent = `${w.code} · ${String(detailIdx + 1).padStart(2, "0")}/${String(filtered.length).padStart(2, "0")}`;
+    detailBadge.textContent = w.badge;
+    detailDate.textContent = `${w.account} · ${w.date}`;
+    detailTitle.textContent = w.title;
+    detailCaption.textContent = w.caption;
+    detailNote.textContent = w.note;
+    detailTags.innerHTML = (w.tags || []).map((t) => `<span>${t}</span>`).join("");
+
+    // Media: video vs image
+    detailVideo.pause();
+    if (w.video) {
+      detailImg.hidden = true;
+      detailVideo.hidden = false;
+      detailVideo.poster = w.image;
+      if (detailVideo.getAttribute("src") !== w.video) {
+        detailVideo.setAttribute("src", w.video);
+      }
+    } else {
+      detailVideo.hidden = true;
+      detailImg.hidden = false;
+      detailImg.src = w.image;
+      detailImg.alt = w.title;
+    }
 
     const statEntries = [];
+    if (w.stats.resolution) statEntries.push(`画质 ${w.stats.resolution}`);
     if (w.stats.likes) statEntries.push(`获赞 ${w.stats.likes}`);
     if (w.stats.plays) statEntries.push(`播放 ${w.stats.plays}`);
     if (w.stats.favorites) statEntries.push(`收藏 ${w.stats.favorites}`);
     if (w.stats.shares) statEntries.push(`转发 ${w.stats.shares}`);
     if (w.stats.comments) statEntries.push(`评论 ${w.stats.comments}`);
     if (w.duration) statEntries.push(`时长 ${w.duration}`);
+    detailStats.innerHTML = statEntries.map((s) => `<span>${s}</span>`).join("");
 
-    lbStats.innerHTML = statEntries.map((s) => `<span>${s}</span>`).join("");
-    lbNote.textContent = `作品备注：${w.note}`;
-    lbTags.innerHTML = (w.tags || []).map((t) => `<span>${t}</span>`).join("");
-    lbLink.href = w.url;
-    lbLink.textContent = w.url.includes("bilibili.com") ? "在 B 站观看原视频" : "在抖音查看原作品";
+    if (w.url) {
+      detailLink.hidden = false;
+      detailLink.href = w.url;
+      detailLink.textContent = w.url.includes("bilibili.com") ? "在 B 站观看原视频" : "在抖音查看原作品";
+    } else {
+      detailLink.hidden = true;
+    }
   }
 
-  function openLightboxById(id) {
-    const idx = works.findIndex((w) => w.id === id);
-    if (idx === -1) return;
-    renderLightbox(idx);
-    lightbox.classList.add("is-open");
-    lightbox.setAttribute("aria-hidden", "false");
+  function openDetail(idx) {
+    renderDetail(idx);
+    detailModal.classList.add("is-open");
+    detailModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("aria-hidden", "true");
+  function closeDetail() {
+    detailVideo.pause();
+    detailModal.classList.remove("is-open");
+    detailModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-work-id]");
-    if (trigger) {
-      openLightboxById(trigger.dataset.workId);
+  document.getElementById("detailClose").addEventListener("click", closeDetail);
+  document.getElementById("detailPrev").addEventListener("click", () => renderDetail(detailIdx - 1));
+  document.getElementById("detailNext").addEventListener("click", () => renderDetail(detailIdx + 1));
+  detailModal.addEventListener("click", (e) => {
+    if (e.target.dataset.close === "true") closeDetail();
+  });
+
+  // Global keyboard navigation
+  document.addEventListener("keydown", (e) => {
+    if (detailModal.classList.contains("is-open")) {
+      if (e.key === "Escape") closeDetail();
+      if (e.key === "ArrowLeft") renderDetail(detailIdx - 1);
+      if (e.key === "ArrowRight") renderDetail(detailIdx + 1);
       return;
     }
-    if (e.target.dataset.close === "true") {
-      closeLightbox();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      const active = document.activeElement;
-      if (active && active.dataset && active.dataset.workId) {
-        e.preventDefault();
-        openLightboxById(active.dataset.workId);
+    if (activeView === "corridor" || activeView === "wheel") {
+      if (e.key === "ArrowLeft") setActiveIndex(activeIdx - 1);
+      if (e.key === "ArrowRight") setActiveIndex(activeIdx + 1);
+      if (e.key === "Enter" && (document.activeElement === document.body || document.activeElement.classList.contains("spatial-viewport") || document.activeElement.classList.contains("wheel-viewport"))) {
+        openDetail(activeIdx);
       }
     }
-    if (!lightbox.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
-    if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
   });
 
-  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-  document.getElementById("lightboxPrev").addEventListener("click", () => renderLightbox(currentIndex - 1));
-  document.getElementById("lightboxNext").addEventListener("click", () => renderLightbox(currentIndex + 1));
-
-  // Theme Toggle (Artbook Light <-> Film Darkroom Dark)
+  // Theme Toggle
   const themeToggle = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
-
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    themeLabel.textContent = theme === "dark" ? "画册模式" : "暗房模式";
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeLabel.textContent = t === "dark" ? "画册" : "暗房";
     try {
-      localStorage.setItem("portfolio-theme", theme);
+      localStorage.setItem("portfolio-v2-theme", t);
     } catch (_) {}
   }
-
-  const savedTheme = (() => {
-    try {
-      return localStorage.getItem("portfolio-theme");
-    } catch (_) {
-      return null;
-    }
-  })();
-
-  if (savedTheme === "dark") applyTheme("dark");
-
+  try {
+    if (localStorage.getItem("portfolio-v2-theme") === "dark") applyTheme("dark");
+  } catch (_) {}
   themeToggle.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(next);
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
 
-  // Copy Douyin ID with Toast Feedback
+  // Copy Toast
   const toast = document.getElementById("toast");
   let toastTimer = null;
-
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
   }
-
-  document.querySelectorAll(".copy-id-btn").forEach((btn) => {
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const id = btn.dataset.copy;
-      const label = btn.dataset.copyLabel || "抖音号";
+      const val = btn.dataset.copy;
+      const label = btn.dataset.copyLabel || "内容";
       try {
-        await navigator.clipboard.writeText(id);
-        showToast(`已复制${label}：${id}`);
+        await navigator.clipboard.writeText(val);
+        showToast(`已复制${label}：${val}`);
       } catch (_) {
-        showToast(`${label}：${id}`);
+        showToast(`${label}：${val}`);
       }
     });
   });
+
+  window.addEventListener("resize", layoutSpatial);
+  rebuildStage();
 })();

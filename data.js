@@ -1,7 +1,25 @@
 window.PORTFOLIO_WORKS = [
   // ========================
-  // Chapter 1: 七濑澪 IP (53778724684)
+  // Chapter 1: 七濑澪 IP (53778724684 + 1080P 原创短片)
   // ========================
+  {
+    id: "mio-film",
+    track: "mio",
+    featured: true,
+    pinned: true,
+    duration: "01:43",
+    title: "《七濑澪》原创角色动画短片",
+    caption: "“每天出门的时候，其实大概都知道这一天会怎么过去。”\n1920 × 1080 · 01:43 · 中日双语字幕",
+    account: "原创短片 · 七濑澪",
+    date: "2026-11",
+    image: "./assets/images/mio_video_poster.jpg",
+    video: "./assets/videos/nanase_mio.mp4",
+    url: "",
+    stats: { duration: "01:43", resolution: "1080P" },
+    badge: "七濑澪 · 1080P 短片",
+    note: "独立完成角色设定、分镜、关键帧、AI 视频生成、中日双语字幕与成片剪辑，重点通过首尾帧约束改善动作与镜头连续性。",
+    tags: ["#七濑澪", "#AI动画短片", "#1080P", "#原创角色"]
+  },
   {
     id: "mio-01",
     track: "mio",
