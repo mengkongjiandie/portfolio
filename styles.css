@@ -325,8 +325,10 @@ button {
 /* VIEW 1: 3D Corridor */
 .spatial-viewport {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
-  height: 460px;
+  height: 450px;
   overflow: hidden;
   perspective: 1200px;
   cursor: grab;
@@ -356,17 +358,17 @@ button {
   margin-top: -135px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--card);
+  background: #141821;
   border: 1px solid var(--line-strong);
   cursor: pointer;
   will-change: transform, opacity;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
 .spatial-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 24%;
   pointer-events: none;
 }
 
@@ -397,8 +399,10 @@ button {
 /* VIEW 2: Turntable Wheel */
 .wheel-viewport {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
-  height: 460px;
+  height: 450px;
   overflow: hidden;
   cursor: grab;
   user-select: none;
@@ -419,29 +423,31 @@ button {
 .wheel-card {
   position: absolute;
   left: 50%;
-  top: 54%;
+  top: 40%;
   width: 280px;
-  height: 220px;
+  height: 215px;
   margin-left: -140px;
-  margin-top: -110px;
+  margin-top: -107.5px;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--card);
+  background: #141821;
   border: 1px solid var(--line-strong);
   cursor: pointer;
   will-change: transform, opacity;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
 .wheel-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 24%;
   pointer-events: none;
 }
 
 /* Shared Spatial Controls */
 .spatial-controls {
+  position: relative;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -675,6 +681,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .grid-body {
@@ -947,6 +954,9 @@ button {
 }
 
 .detail-media {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
   background: #0b0e14;
   display: flex;
   align-items: center;
@@ -968,9 +978,11 @@ button {
 
 .detail-media video {
   width: 100%;
+  display: block;
 }
 
 .detail-sidebar {
+  min-width: 0;
   padding: 24px 22px;
   overflow-y: auto;
   display: flex;
@@ -981,6 +993,7 @@ button {
 
 .detail-meta-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -993,11 +1006,17 @@ button {
   color: var(--accent);
   font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .detail-date {
   font-size: 12px;
   color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .detail-title {
@@ -1099,13 +1118,19 @@ button {
   }
 
   .detail-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .detail-media {
-    min-height: 240px;
-    max-height: 45vh;
+    min-height: 220px;
+    max-height: 44vh;
+    padding: 12px;
+  }
+
+  .detail-media video {
+    max-height: 38vh;
   }
 
   .detail-sidebar {
@@ -1158,10 +1183,11 @@ button {
   }
 
   .wheel-card {
+    top: 38%;
     width: 210px;
-    height: 165px;
+    height: 160px;
     margin-left: -105px;
-    margin-top: -82.5px;
+    margin-top: -80px;
   }
 
   .spatial-controls {

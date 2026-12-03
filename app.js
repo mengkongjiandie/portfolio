@@ -1,4 +1,7 @@
 (() => {
+  const hasGsap = typeof window.gsap !== "undefined";
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const allWorks = (window.PORTFOLIO_WORKS || []).map((w, idx) => ({
     ...w,
     code: `ARC-${String(idx + 1).padStart(2, "0")}`,
@@ -57,11 +60,12 @@
       el.className = "spatial-card";
       el.dataset.idx = String(i);
       el.innerHTML = `
-        <img src="${w.image}" alt="${w.title}" loading="${i < 5 ? "eager" : "lazy"}" />
+        <img src="${w.image}" alt="${w.title}" loading="${i < 6 ? "eager" : "lazy"}" />
         <span class="spatial-card-tag">${w.code}</span>
         ${w.duration ? `<span class="spatial-card-dur">${w.duration}</span>` : ""}
       `;
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
         if (i === activeIdx) {
           openDetail(i);
         } else {
@@ -78,11 +82,12 @@
       el.className = "wheel-card";
       el.dataset.idx = String(i);
       el.innerHTML = `
-        <img src="${w.image}" alt="${w.title}" loading="${i < 5 ? "eager" : "lazy"}" />
+        <img src="${w.image}" alt="${w.title}" loading="${i < 6 ? "eager" : "lazy"}" />
         <span class="spatial-card-tag">${w.code}</span>
         ${w.duration ? `<span class="spatial-card-dur">${w.duration}</span>` : ""}
       `;
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
         if (i === activeIdx) {
           openDetail(i);
         } else {
@@ -106,8 +111,8 @@
         <span class="index-stat">${primaryMetric(w)}</span>
         <span class="index-date">${w.date}</span>
       `;
-      row.addEventListener("mouseenter", () => updateIndexPreview(i));
-      row.addEventListener("focus", () => updateIndexPreview(i));
+      row.addEventListener("mouseenter", () => updateIndexPreview(i, true));
+      row.addEventListener("focus", () => updateIndexPreview(i, false));
       row.addEventListener("click", () => openDetail(i));
       row.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -149,62 +154,87 @@
       gridList.appendChild(card);
     });
 
-    layoutSpatial();
-    updateIndexPreview(0);
+    layoutSpatial(true);
+    updateIndexPreview(0, false);
   }
 
   function setActiveIndex(nextIdx) {
     if (!filtered.length) return;
     activeIdx = (nextIdx + filtered.length) % filtered.length;
-    layoutSpatial();
+    layoutSpatial(false);
   }
 
-  function layoutSpatial() {
+  function layoutSpatial(immediate) {
     if (!filtered.length) return;
     const isMobile = window.innerWidth <= 768;
+    const dur = immediate || reduceMotion ? 0 : 0.56;
 
-    // 3D Corridor layout (Round 1 CSS transforms)
+    // 3D Corridor layout via local GSAP
     const cCards = corridorTrack.querySelectorAll(".spatial-card");
     cCards.forEach((card, i) => {
       const offset = i - activeIdx;
       const abs = Math.abs(offset);
-      if (abs > 4) {
-        card.style.opacity = "0";
-        card.style.pointerEvents = "none";
-        card.style.transform = `translate3d(${offset * 200}px, 0, -500px)`;
-        return;
-      }
-      const x = offset * (isMobile ? 210 : 300);
-      const z = -abs * (isMobile ? 110 : 150);
-      const rotY = Math.max(-36, Math.min(36, -offset * 16));
+      const visible = abs <= 4;
+      const x = offset * (isMobile ? 215 : 315);
+      const z = -abs * (isMobile ? 115 : 155);
+      const rotY = Math.max(-34, Math.min(34, -offset * 15));
       const scale = offset === 0 ? 1.06 : Math.max(0.76, 1 - abs * 0.09);
-      card.style.opacity = offset === 0 ? "1" : String(Math.max(0.28, 1 - abs * 0.24));
+      const opacity = visible ? (offset === 0 ? 1 : Math.max(0.3, 1 - abs * 0.22)) : 0;
+
       card.style.zIndex = String(20 - abs);
-      card.style.pointerEvents = "auto";
-      card.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${rotY}deg) scale(${scale})`;
+      card.style.pointerEvents = visible ? "auto" : "none";
+
+      if (hasGsap) {
+        window.gsap.to(card, {
+          x,
+          y: 0,
+          z,
+          rotationY: rotY,
+          scale,
+          opacity,
+          duration: dur,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+      } else {
+        card.style.opacity = String(opacity);
+        card.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${rotY}deg) scale(${scale})`;
+      }
     });
 
-    // Turntable Wheel layout (Round 1 CSS transforms)
+    // Turntable Wheel layout via local GSAP (tuned arc: zero dead top space, zero bottom clip, clear badges)
     const wCards = wheelTrack.querySelectorAll(".wheel-card");
-    const radius = isMobile ? 420 : 680;
-    const stepDeg = isMobile ? 24 : 20;
+    const radius = isMobile ? 460 : 780;
+    const stepDeg = isMobile ? 26 : 22.5;
     wCards.forEach((card, i) => {
       const offset = i - activeIdx;
       const abs = Math.abs(offset);
-      if (abs > 4) {
-        card.style.opacity = "0";
-        card.style.pointerEvents = "none";
-        return;
-      }
+      const visible = abs <= 3;
       const angleDeg = offset * stepDeg;
       const rad = (angleDeg * Math.PI) / 180;
       const x = Math.sin(rad) * radius;
-      const y = (1 - Math.cos(rad)) * radius * 0.85;
-      const scale = offset === 0 ? 1.12 : Math.max(0.76, 1 - abs * 0.1);
-      card.style.opacity = offset === 0 ? "1" : String(Math.max(0.25, 1 - abs * 0.23));
+      const y = (1 - Math.cos(rad)) * radius * 0.52;
+      const scale = offset === 0 ? 1.1 : Math.max(0.78, 1 - abs * 0.09);
+      const opacity = visible ? (offset === 0 ? 1 : Math.max(0.32, 1 - abs * 0.24)) : 0;
+
       card.style.zIndex = String(20 - abs);
-      card.style.pointerEvents = "auto";
-      card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angleDeg * 0.85}deg) scale(${scale})`;
+      card.style.pointerEvents = visible ? "auto" : "none";
+
+      if (hasGsap) {
+        window.gsap.to(card, {
+          x,
+          y,
+          rotation: angleDeg * 0.72,
+          scale,
+          opacity,
+          duration: dur,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+      } else {
+        card.style.opacity = String(opacity);
+        card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angleDeg * 0.72}deg) scale(${scale})`;
+      }
     });
 
     const cur = filtered[activeIdx];
@@ -222,14 +252,23 @@
     wheelCounter.textContent = counterText;
   }
 
-  function updateIndexPreview(idx) {
+  function updateIndexPreview(idx, animate) {
     const w = filtered[idx];
     if (!w) return;
     indexList.querySelectorAll(".index-row").forEach((r, i) => {
       r.classList.toggle("is-focused", i === idx);
     });
-    previewImg.src = w.image;
-    previewImg.alt = w.title;
+    if (previewImg.getAttribute("src") !== w.image) {
+      previewImg.src = w.image;
+      previewImg.alt = w.title;
+      if (animate && hasGsap && !reduceMotion) {
+        window.gsap.fromTo(
+          previewImg,
+          { opacity: 0.45, scale: 1.03 },
+          { opacity: 1, scale: 1, duration: 0.28, ease: "power2.out", overwrite: "auto" }
+        );
+      }
+    }
     previewBadge.textContent = w.badge;
     previewCode.textContent = w.code;
     previewTitle.textContent = w.title;
@@ -259,7 +298,11 @@
         p.classList.toggle("is-active", p.id === `view-${activeView}`);
       });
       stageHint.textContent = hintMap[activeView] || "";
-      layoutSpatial();
+      if (activeView === "index") {
+        updateIndexPreview(activeIdx, false);
+      } else {
+        layoutSpatial(true);
+      }
     });
   });
 
@@ -278,12 +321,30 @@
   });
 
   // Prev / Next / Open buttons
-  document.getElementById("corridorPrev").addEventListener("click", () => setActiveIndex(activeIdx - 1));
-  document.getElementById("corridorNext").addEventListener("click", () => setActiveIndex(activeIdx + 1));
-  document.getElementById("corridorOpen").addEventListener("click", () => openDetail(activeIdx));
-  document.getElementById("wheelPrev").addEventListener("click", () => setActiveIndex(activeIdx - 1));
-  document.getElementById("wheelNext").addEventListener("click", () => setActiveIndex(activeIdx + 1));
-  document.getElementById("wheelOpen").addEventListener("click", () => openDetail(activeIdx));
+  document.getElementById("corridorPrev").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setActiveIndex(activeIdx - 1);
+  });
+  document.getElementById("corridorNext").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setActiveIndex(activeIdx + 1);
+  });
+  document.getElementById("corridorOpen").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openDetail(activeIdx);
+  });
+  document.getElementById("wheelPrev").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setActiveIndex(activeIdx - 1);
+  });
+  document.getElementById("wheelNext").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setActiveIndex(activeIdx + 1);
+  });
+  document.getElementById("wheelOpen").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openDetail(activeIdx);
+  });
 
   // Wheel & Drag interactions on Spatial Viewports
   let wheelLock = false;
@@ -299,7 +360,7 @@
         setActiveIndex(activeIdx + (delta > 0 ? 1 : -1));
         setTimeout(() => {
           wheelLock = false;
-        }, 180);
+        }, 190);
       },
       { passive: false }
     );
@@ -312,7 +373,7 @@
       if (startX === null) return;
       const dx = e.clientX - startX;
       startX = null;
-      if (Math.abs(dx) > 42) {
+      if (Math.abs(dx) > 40) {
         setActiveIndex(activeIdx + (dx < 0 ? 1 : -1));
       }
     });
@@ -323,6 +384,7 @@
 
   // Detail Modal
   const detailModal = document.getElementById("detailModal");
+  const detailShell = detailModal.querySelector(".detail-shell");
   const detailCode = document.getElementById("detailCode");
   const detailImg = document.getElementById("detailImg");
   const detailVideo = document.getElementById("detailVideo");
@@ -348,7 +410,6 @@
     detailNote.textContent = w.note;
     detailTags.innerHTML = (w.tags || []).map((t) => `<span>${t}</span>`).join("");
 
-    // Media: video vs image
     detailVideo.pause();
     if (w.video) {
       detailImg.hidden = true;
@@ -388,6 +449,13 @@
     detailModal.classList.add("is-open");
     detailModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (hasGsap && !reduceMotion && detailShell) {
+      window.gsap.fromTo(
+        detailShell,
+        { opacity: 0, y: 14, scale: 0.985 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power2.out", overwrite: "auto" }
+      );
+    }
   }
 
   function closeDetail() {
@@ -415,7 +483,12 @@
     if (activeView === "corridor" || activeView === "wheel") {
       if (e.key === "ArrowLeft") setActiveIndex(activeIdx - 1);
       if (e.key === "ArrowRight") setActiveIndex(activeIdx + 1);
-      if (e.key === "Enter" && (document.activeElement === document.body || document.activeElement.classList.contains("spatial-viewport") || document.activeElement.classList.contains("wheel-viewport"))) {
+      if (
+        e.key === "Enter" &&
+        (document.activeElement === document.body ||
+          document.activeElement.classList.contains("spatial-viewport") ||
+          document.activeElement.classList.contains("wheel-viewport"))
+      ) {
         openDetail(activeIdx);
       }
     }
@@ -460,6 +533,6 @@
     });
   });
 
-  window.addEventListener("resize", layoutSpatial);
+  window.addEventListener("resize", () => layoutSpatial(true));
   rebuildStage();
 })();
