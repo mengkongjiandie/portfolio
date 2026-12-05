@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=v2-r3" />
+  <link rel="stylesheet" href="./styles.css?v=v2-grid" />
 </head>
 <body>
   <!-- Minimalist Archive Header -->
@@ -20,15 +20,8 @@
         <span class="brand-sub">nanase_mio</span>
       </a>
 
-      <!-- 4-Mode View Switcher (csy-inspired: 3D 长廊 / 转盘视角 / 档案目录 / 网格) -->
-      <div class="view-switcher" role="tablist" aria-label="切换浏览视图">
-        <button class="view-btn is-active" data-view="corridor" role="tab" aria-selected="true">3D 长廊</button>
-        <button class="view-btn" data-view="wheel" role="tab" aria-selected="false">转盘视角</button>
-        <button class="view-btn" data-view="index" role="tab" aria-selected="false">档案目录</button>
-        <button class="view-btn" data-view="grid" role="tab" aria-selected="false">网格画册</button>
-      </div>
-
       <div class="header-right">
+        <a href="#works" class="nav-link">作品</a>
         <a href="#info" class="nav-link">关于与联系</a>
         <button id="themeToggle" class="theme-btn" type="button" aria-label="切换暗房模式">
           <span class="theme-dot" aria-hidden="true"></span>
@@ -61,8 +54,8 @@
       </div>
     </section>
 
-    <!-- Category Filter & Active Counter Bar -->
-    <section class="control-strip">
+    <!-- Category Filter Bar -->
+    <section id="works" class="control-strip">
       <div class="container control-inner">
         <div class="filter-bar" role="tablist" aria-label="按题材筛选作品">
           <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部 <span class="count">23</span></button>
@@ -72,91 +65,14 @@
           <button class="filter-btn" data-filter="audio" role="tab" aria-selected="false">AI 翻唱 <span class="count">4</span></button>
         </div>
 
-        <div class="stage-hint" id="stageHint">
-          滚轮 / 拖拽 / 方向键切换 · 点击焦点卡片查看详情
-        </div>
+        <div class="stage-hint">点击任意作品查看大图或播放 1080P 短片</div>
       </div>
     </section>
 
-    <!-- Main Interactive Showcase Stage -->
-    <section class="stage-section" aria-label="作品展示区">
-      <!-- VIEW 1: 3D Corridor -->
-      <div id="view-corridor" class="view-panel is-active">
-        <div class="spatial-viewport" id="corridorViewport" tabindex="0" aria-label="3D 长廊展厅，支持左右方向键与鼠标滚轮切换">
-          <div class="spatial-track" id="corridorTrack"></div>
-        </div>
-
-        <div class="container spatial-controls">
-          <div class="spatial-meta">
-            <span class="spatial-code" id="corridorCode">ARC-01</span>
-            <h2 class="spatial-title" id="corridorTitle"></h2>
-            <p class="spatial-sub" id="corridorSub"></p>
-          </div>
-
-          <div class="spatial-actions">
-            <button type="button" class="icon-btn" id="corridorPrev" aria-label="上一件">←</button>
-            <span class="spatial-counter" id="corridorCounter">01 / 23</span>
-            <button type="button" class="icon-btn" id="corridorNext" aria-label="下一件">→</button>
-            <button type="button" class="btn-solid" id="corridorOpen">查看详情</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 2: Turntable Wheel -->
-      <div id="view-wheel" class="view-panel">
-        <div class="wheel-viewport" id="wheelViewport" tabindex="0" aria-label="转盘视角展厅，支持左右方向键与鼠标滚轮旋转">
-          <div class="wheel-stage" id="wheelTrack"></div>
-        </div>
-
-        <div class="container spatial-controls">
-          <div class="spatial-meta">
-            <span class="spatial-code" id="wheelCode">ARC-01</span>
-            <h2 class="spatial-title" id="wheelTitle"></h2>
-            <p class="spatial-sub" id="wheelSub"></p>
-          </div>
-
-          <div class="spatial-actions">
-            <button type="button" class="icon-btn" id="wheelPrev" aria-label="上一件">←</button>
-            <span class="spatial-counter" id="wheelCounter">01 / 23</span>
-            <button type="button" class="icon-btn" id="wheelNext" aria-label="下一件">→</button>
-            <button type="button" class="btn-solid" id="wheelOpen">查看详情</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 3: Archive Index (Directory + Live Hover Preview) -->
-      <div id="view-index" class="view-panel">
-        <div class="container index-layout">
-          <div class="index-table-wrap">
-            <div class="index-head">
-              <span>编号</span>
-              <span>作品名称</span>
-              <span>类型</span>
-              <span>数据</span>
-              <span>日期</span>
-            </div>
-            <div id="indexList" class="index-list"></div>
-          </div>
-
-          <aside class="index-preview" aria-label="目录悬浮预览">
-            <div class="preview-frame">
-              <img id="indexPreviewImg" src="./assets/images/mio_video_poster.jpg" alt="预览封面" />
-              <span class="preview-badge" id="indexPreviewBadge">1080P 短片</span>
-            </div>
-            <div class="preview-caption">
-              <span class="preview-code" id="indexPreviewCode">ARC-01</span>
-              <h3 id="indexPreviewTitle">《七濑澪》原创角色动画短片</h3>
-              <p id="indexPreviewNote"></p>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      <!-- VIEW 4: Editorial Uniform Grid -->
-      <div id="view-grid" class="view-panel">
-        <div class="container">
-          <div id="gridList" class="archive-grid"></div>
-        </div>
+    <!-- Editorial Uniform Grid Gallery -->
+    <section class="stage-section" aria-label="作品画册">
+      <div class="container">
+        <div id="gridList" class="archive-grid"></div>
       </div>
     </section>
 
@@ -228,17 +144,17 @@
 
   <footer class="archive-footer">
     <div class="container footer-bar">
-      <span>梦空见蝶 / nanase_mio · Archive v2</span>
-      <span>支持键盘方向键切换作品 · Esc 关闭详情</span>
+      <span>梦空见蝶 / nanase_mio · 影像与角色档案</span>
+      <span>详情页支持键盘方向键切换 · Esc 关闭</span>
     </div>
   </footer>
 
-  <!-- Immersive Detail Overlay (Supports Video + Uncropped Image + Return to exact index) -->
+  <!-- Immersive Detail Overlay (Supports Video + Uncropped Image) -->
   <div id="detailModal" class="detail-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle">
     <div class="detail-backdrop" data-close="true"></div>
     <div class="detail-shell">
       <div class="detail-topbar">
-        <button id="detailClose" class="detail-back" type="button">← 返回档案</button>
+        <button id="detailClose" class="detail-back" type="button">← 返回画册</button>
         <span class="detail-code" id="detailCode">ARC-01</span>
         <div class="detail-pager">
           <button id="detailPrev" class="icon-btn" type="button" aria-label="上一件">←</button>
@@ -273,7 +189,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./data.js?v=v2-r3"></script>
-  <script src="./app.js?v=v2-r3"></script>
+  <script src="./data.js?v=v2-grid"></script>
+  <script src="./app.js?v=v2-grid"></script>
 </body>
 </html>
